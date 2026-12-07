@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: MIT-0
+**
+!.mvn/
+!.mvn/**
+!mvnw
+!pom.xml
+!src/
+!src/**

@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT-0
+/target/
+/.tifo/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.idea/
+.vscode/
+*.iml
