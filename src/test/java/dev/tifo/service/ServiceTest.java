@@ -3,6 +3,7 @@ package dev.tifo.service;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
+import static org.awaitility.Awaitility.await;
 
 import jakarta.servlet.http.HttpServletRequest;
 import java.io.ByteArrayInputStream;
@@ -11,6 +12,7 @@ import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
+import java.time.Duration;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.CompletableFuture;
@@ -143,9 +145,20 @@ class ServiceTest {
               .GET()
               .build(),
           HttpResponse.BodyHandlers.discarding());
-      assertThat(output.getOut())
-          .contains("log-test", "service_version", "duration_ms")
-          .doesNotContain("private-query", "hidden-value");
+      await()
+          .atMost(Duration.ofSeconds(5))
+          .untilAsserted(
+              () -> {
+                String logs = output.getOut();
+                assertThat(
+                        logs.lines()
+                            .filter(line -> line.contains("\"request_id\":\"log-test\""))
+                            .toList())
+                    .singleElement()
+                    .asString()
+                    .contains("service_version", "duration_ms");
+                assertThat(logs).doesNotContain("private-query", "hidden-value");
+              });
     }
   }
 
