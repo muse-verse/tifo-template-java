@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: MIT-0 -->
 # Tifo Java service template
 
-A single-module Spring Boot MVC service for new Java HTTP applications. The template is private. Your GitHub credentials must have access to it and permission to create the destination repository. Tifo manages repository setup and branch protection. Existing Java applications can be onboarded with `--on-existing adopt` from their clone.
+A single-module Spring Boot MVC service for new Java HTTP applications. The template is public. Your GitHub credentials need permission to create the destination repository. Tifo manages repository setup and branch protection. Existing Java applications can be onboarded with `--on-existing adopt` from their clone.
 
 ## Start a service
 
