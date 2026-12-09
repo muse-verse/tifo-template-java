@@ -6,7 +6,7 @@ A single-module Spring Boot MVC service for new Java HTTP applications. The temp
 ## Start a service
 
 ```sh
-tifo init --owner YOUR_ORG --name orders-api --template java --dir ./orders-api
+tifo app init --owner YOUR_ORG --name orders-api --template java --dir ./orders-api
 cd orders-api
 make setup
 make run
